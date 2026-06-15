@@ -15,8 +15,8 @@ export default function Footer() {
       {/* Accent bar */}
       <div className="h-1.5 w-full bg-gradient-to-r from-grape via-frosting to-leaf" />
 
-      <div className="container-prose grid grid-cols-1 gap-12 py-16 md:grid-cols-[1.6fr_1fr_1fr]">
-        <div>
+      <div className="container-prose grid grid-cols-2 gap-x-8 gap-y-10 py-16 md:grid-cols-[1.6fr_1fr_1fr] md:gap-12">
+        <div className="col-span-2 md:col-span-1">
           <Link to="/" className="flex items-center gap-3">
             <img src="/logo.png" alt="" className="h-12 w-12 object-contain" />
             <span className="font-display text-xl font-bold leading-tight">

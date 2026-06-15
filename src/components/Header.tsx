@@ -16,7 +16,7 @@ export default function Header() {
             alt=""
             className="h-12 w-12 object-contain transition-transform duration-200 group-hover:-rotate-6"
           />
-          <span className="hidden font-display text-lg font-bold leading-tight text-ink sm:block">
+          <span className="font-display text-base font-bold leading-tight text-ink sm:text-lg">
             ACE AROund
             <br />
             <span className="text-grape">the Cake</span>
