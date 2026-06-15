@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import DOMPurify from 'dompurify'
 import { fetchPostBySlug } from '../lib/ghost'
 import type { BlogPost } from '../data/posts'
-import { Pill, Drip } from '../components/ui'
+import { Pill } from '../components/ui'
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' })
@@ -30,7 +30,7 @@ export default function BlogPostPage() {
   if (post === null) {
     return (
       <div className="container-prose py-24 text-center">
-        <h1 className="font-display text-3xl font-bold text-ink">Artikel nicht gefunden 🍰</h1>
+        <h1 className="font-display text-3xl font-bold text-ink">Artikel nicht gefunden</h1>
         <Link to="/blog" className="btn-primary mt-6">
           Zum Blog
         </Link>
@@ -40,7 +40,7 @@ export default function BlogPostPage() {
 
   return (
     <article>
-      <div className={`border-b-2 border-ink bg-gradient-to-br ${post.cover}`}>
+      <div className={`bg-gradient-to-br ${post.cover}`}>
         <div className="container-prose py-16 text-white md:py-20">
           <Link to="/blog" className="text-sm font-bold text-white/80 hover:text-white">
             ← Zum Blog
@@ -71,13 +71,12 @@ export default function BlogPostPage() {
           dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.html) }}
         />
 
-        <div className="mt-12 border-t-2 border-dashed border-ink/10 pt-8">
+        <div className="mt-12 border-t border-ink/10 pt-8">
           <Link to="/blog" className="btn-ghost">
             ← Weitere Artikel lesen
           </Link>
         </div>
       </div>
-      <Drip top="text-cream" bottom="bg-ink" />
     </article>
   )
 }

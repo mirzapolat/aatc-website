@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { PAYPAL_URL } from '../data/site'
-import { SectionHeading, Blobs, Kicker, Squiggle, Drip } from '../components/ui'
+import { SectionHeading, Kicker } from '../components/ui'
 import { HeartIcon, ArrowRight } from '../components/Icons'
 
 const MITMACHEN = [
@@ -23,59 +23,46 @@ const BIETEN = [
 export default function Support() {
   return (
     <>
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 -z-10 bg-dots" aria-hidden />
-        <Blobs />
-        <div className="container-prose py-16 text-center md:py-24">
+      <section className="border-b border-ink/10">
+        <div className="container-prose py-16 text-center md:py-20">
           <div className="flex justify-center">
             <Kicker color="frosting">Unterstützen</Kicker>
           </div>
-          <h1 className="mx-auto mt-6 max-w-3xl font-display text-4xl font-bold leading-[1.02] text-ink sm:text-6xl">
-            Hilf mit, den{' '}
-            <span className="relative inline-block text-frosting">
-              Kuchen
-              <Squiggle className="absolute -bottom-1 left-0 h-3 w-full" color="text-grape" />
-            </span>{' '}
-            größer zu machen
+          <h1 className="mx-auto mt-6 max-w-3xl font-display text-4xl font-bold leading-tight text-ink sm:text-5xl">
+            Hilf mit, den Podcast am Leben zu halten
           </h1>
-          <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-ink/70">
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">
             ACE AROund the Cake ist ein ehrenamtliches Projekt. Du kannst auf verschiedene Weise
             dazu beitragen, dass es weitergeht.
           </p>
         </div>
       </section>
 
-      <section className="container-prose grid grid-cols-1 gap-8 py-12 lg:grid-cols-2">
+      <section className="container-prose grid grid-cols-1 gap-6 py-16 lg:grid-cols-2">
         {/* Spenden */}
-        <div className="flex flex-col rounded-[2rem] border-2 border-ink bg-gradient-to-br from-grape to-grape-soft p-8 text-white shadow-pop-lg">
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-white/40 bg-white/20">
-            <HeartIcon className="h-7 w-7" />
+        <div className="flex flex-col rounded-xl border border-ink/10 bg-white p-8">
+          <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-grape-tint text-grape">
+            <HeartIcon className="h-6 w-6" />
           </span>
-          <h2 className="mt-6 font-display text-3xl font-bold">Spenden</h2>
-          <p className="mt-3 leading-relaxed text-white/85">
+          <h2 className="mt-6 font-display text-2xl font-bold text-ink">Spenden</h2>
+          <p className="mt-3 leading-relaxed text-ink/70">
             Spenden helfen, laufende Kosten zu decken und die Podcastarbeit langfristig
             fortzuführen. Jeder Beitrag unterstützt die Produktion neuer Folgen, die technische
-            Infrastruktur und die Sichtbarkeit des Projekts.
+            Infrastruktur und die Sichtbarkeit des Projekts. Spenden sind per PayPal möglich.
           </p>
-          <p className="mt-3 leading-relaxed text-white/85">Spenden sind per PayPal möglich.</p>
-          <a
-            href={PAYPAL_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="btn mt-8 self-start bg-white text-grape"
-          >
+          <a href={PAYPAL_URL} target="_blank" rel="noreferrer" className="btn-primary mt-8 self-start">
             <HeartIcon className="h-5 w-5" />
             Per PayPal spenden
           </a>
         </div>
 
         {/* Mitmachen */}
-        <div className="flex flex-col rounded-[2rem] border-2 border-ink bg-leaf-tint p-8 shadow-pop-lg">
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-ink bg-leaf text-white font-display text-2xl font-bold">
-            ✶
+        <div className="flex flex-col rounded-xl border border-ink/10 bg-white p-8">
+          <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-leaf-tint font-display text-xl font-bold text-leaf">
+            +
           </span>
-          <h2 className="mt-6 font-display text-3xl font-bold text-ink">Mitmachen</h2>
-          <p className="mt-3 leading-relaxed text-ink/75">
+          <h2 className="mt-6 font-display text-2xl font-bold text-ink">Mitmachen</h2>
+          <p className="mt-3 leading-relaxed text-ink/70">
             Das Team freut sich über Menschen, die sich einbringen möchten – Unterstützung wird
             unter anderem gesucht in:
           </p>
@@ -87,7 +74,7 @@ export default function Support() {
               </li>
             ))}
           </ul>
-          <p className="mt-5 text-ink/75">
+          <p className="mt-5 text-ink/70">
             Auch einzelne Themenideen, Gastbeiträge oder einmalige Mitwirkungen sind willkommen.
           </p>
           <Link to="/kontakt" className="btn-primary mt-8 self-start">
@@ -98,9 +85,8 @@ export default function Support() {
       </section>
 
       {/* Was wir bieten */}
-      <Drip top="text-cream" bottom="bg-cream-deep" />
-      <section className="bg-cream-deep">
-        <div className="container-prose py-16 md:py-20">
+      <section className="border-t border-ink/10 bg-cream-deep">
+        <div className="container-prose py-16">
           <SectionHeading
             eyebrow="Was wir bieten"
             title="Werde Teil der Community"
@@ -111,18 +97,15 @@ export default function Support() {
             {BIETEN.map((item) => (
               <div
                 key={item}
-                className="flex items-center gap-4 rounded-3xl border-2 border-ink bg-white p-5 shadow-pop-sm transition-transform duration-150 hover:-translate-y-0.5"
+                className="flex items-center gap-4 rounded-xl border border-ink/10 bg-white p-5"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-frosting-tint text-frosting">
-                  🍰
-                </span>
+                <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-frosting" />
                 <span className="font-semibold text-ink">{item}</span>
               </div>
             ))}
           </div>
         </div>
       </section>
-      <Drip top="text-cream-deep" bottom="bg-ink" />
     </>
   )
 }

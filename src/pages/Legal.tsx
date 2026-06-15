@@ -1,18 +1,14 @@
 import { EMAIL_PARTS } from '../data/site'
-import { Drip } from '../components/ui'
 
 // Placeholder legal pages. The team should replace the bracketed placeholders
 // with their real details before going live.
 export default function Legal({ kind }: { kind: 'impressum' | 'datenschutz' }) {
   return (
-    <>
-      <div className="container-prose py-16">
-        <div className="prose-content max-w-3xl">
-          {kind === 'impressum' ? <Impressum /> : <Datenschutz />}
-        </div>
+    <div className="container-prose py-16">
+      <div className="prose-content max-w-3xl">
+        {kind === 'impressum' ? <Impressum /> : <Datenschutz />}
       </div>
-      <Drip top="text-cream" bottom="bg-ink" />
-    </>
+    </div>
   )
 }
 

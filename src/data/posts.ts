@@ -89,6 +89,54 @@ export const POSTS: BlogPost[] = [
     cover: 'from-frosting-soft to-grape',
     html: '<p>Bücher können Türen öffnen. Diese fünf Romane stellen aspec*-Figuren ins Zentrum – mal leise, mal laut, immer berührend.</p>',
   },
+  {
+    slug: 'split-attraction-model',
+    title: 'Das Split-Attraction-Model einfach erklärt',
+    excerpt:
+      'Romantische und sexuelle Anziehung getrennt denken – warum dieses Modell für viele Menschen hilfreich ist.',
+    date: '2026-01-10',
+    readingTime: '5 Min.',
+    tags: ['Wissen'],
+    author: 'Lotta',
+    cover: 'from-leaf to-grape-soft',
+    html: '<p>Das Split-Attraction-Model trennt romantische von sexueller Anziehung und hilft, eigene Erfahrungen präziser zu beschreiben.</p>',
+  },
+  {
+    slug: 'aspec-im-studium',
+    title: 'Aspec* im Studium: zwischen Lücke und Sichtbarkeit',
+    excerpt:
+      'Wie wenig aromantische und asexuelle Perspektiven in vielen Studienfächern vorkommen – und warum das ein Problem ist.',
+    date: '2025-12-15',
+    readingTime: '7 Min.',
+    tags: ['Wissen', 'Community'],
+    author: 'Alan',
+    cover: 'from-ink to-grape',
+    html: '<p>In vielen Studienfächern fehlen aspec*-Perspektiven fast vollständig. Wir schauen, wo Leerstellen sind und wie man sie füllt.</p>',
+  },
+  {
+    slug: 'community-treffen-2026',
+    title: 'Save the Date: Community-Treffen 2026',
+    excerpt:
+      'Wir planen das nächste Treffen – mit Workshops, Austausch und natürlich genug Zeit zum Kennenlernen.',
+    date: '2025-11-20',
+    readingTime: '3 Min.',
+    tags: ['Veranstaltungen', 'Community'],
+    author: 'Franca',
+    cover: 'from-frosting to-leaf-soft',
+    html: '<p>Das nächste Community-Treffen wirft seine Schatten voraus. Hier erfährst du, was geplant ist und wie du dabei sein kannst.</p>',
+  },
+  {
+    slug: 'podcasts-die-wir-hoeren',
+    title: 'Podcasts, die wir selbst gerne hören',
+    excerpt:
+      'Eine kleine Empfehlungsliste aus dem Team – von queeren Talks bis zu Wissensformaten.',
+    date: '2025-10-28',
+    readingTime: '4 Min.',
+    tags: ['Behind the Scenes', 'Community'],
+    author: 'Lea',
+    cover: 'from-grape to-frosting-soft',
+    html: '<p>Womit füllen wir eigentlich unsere eigenen Ohren? Das Team teilt seine liebsten Podcasts.</p>',
+  },
 ]
 
 export function getPostBySlug(slug: string): BlogPost | undefined {

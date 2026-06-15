@@ -1,30 +1,27 @@
 import { Link } from 'react-router-dom'
 import TeamGrid from '../components/TeamGrid'
 import FaqAccordion from '../components/FaqAccordion'
-import { SectionHeading, Blobs, Kicker, Squiggle, Drip } from '../components/ui'
+import { SectionHeading, Kicker } from '../components/ui'
 import { ArrowRight } from '../components/Icons'
 
 const MISSION = [
   {
+    n: '01',
     t: 'Zugänglich',
     d: 'Wissen niedrigschwellig vermitteln – mit Einstiegsfolgen und Transkripten auf Deutsch und Englisch.',
-    bg: 'bg-grape-tint',
-    rot: '-rotate-1',
-    emoji: '🔑',
+    c: 'text-grape',
   },
   {
+    n: '02',
     t: 'Vielfältig',
     d: 'Intersektionale Perspektiven aus Feminismus, Medizin, Medien, Politik und Community zusammendenken.',
-    bg: 'bg-frosting-tint',
-    rot: 'rotate-1',
-    emoji: '🌈',
+    c: 'text-frosting',
   },
   {
+    n: '03',
     t: 'Verbindend',
     d: 'Menschen vernetzen, Community-Events ermöglichen und Raum für Austausch schaffen.',
-    bg: 'bg-leaf-tint',
-    rot: '-rotate-1',
-    emoji: '🤝',
+    c: 'text-leaf',
   },
 ]
 
@@ -32,22 +29,15 @@ export default function About() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 -z-10 bg-dots" aria-hidden />
-        <Blobs />
-        <div className="container-prose py-16 text-center md:py-24">
+      <section className="border-b border-ink/10">
+        <div className="container-prose py-16 text-center md:py-20">
           <div className="flex justify-center">
             <Kicker color="grape">Über uns</Kicker>
           </div>
-          <h1 className="mx-auto mt-6 max-w-3xl font-display text-4xl font-bold leading-[1.02] text-ink sm:text-6xl">
-            Ein Stück{' '}
-            <span className="relative inline-block text-grape">
-              Sichtbarkeit
-              <Squiggle className="absolute -bottom-1 left-0 h-3 w-full" color="text-leaf" />
-            </span>{' '}
-            – mit Kuchen
+          <h1 className="mx-auto mt-6 max-w-3xl font-display text-4xl font-bold leading-tight text-ink sm:text-5xl">
+            Ein Stück Sichtbarkeit
           </h1>
-          <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-ink/70">
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">
             Hinter ACE AROund the Cake steht ein ehrenamtliches Team, das das aromantische und
             asexuelle Spektrum hörbar machen möchte.
           </p>
@@ -55,7 +45,7 @@ export default function About() {
       </section>
 
       {/* Unser Ziel */}
-      <section className="container-prose py-12 md:py-16">
+      <section className="container-prose py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.5fr] md:items-start">
           <SectionHeading eyebrow="Unser Ziel" title="Vielfalt sichtbar machen" color="frosting" />
           <div className="space-y-4 text-lg leading-relaxed text-ink/75">
@@ -75,9 +65,8 @@ export default function About() {
       </section>
 
       {/* Wer wir sind */}
-      <Drip top="text-cream" bottom="bg-grape-tint" />
-      <section className="bg-grape-tint">
-        <div className="container-prose py-16 md:py-20">
+      <section className="border-y border-ink/10 bg-cream-deep">
+        <div className="container-prose py-16">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.5fr] md:items-start">
             <SectionHeading eyebrow="Wer wir sind" title="Viele Hände, viele Perspektiven" color="grape" />
             <div className="space-y-4 text-lg leading-relaxed text-ink/75">
@@ -96,31 +85,24 @@ export default function About() {
           </div>
         </div>
       </section>
-      <Drip top="text-grape-tint" bottom="bg-cream" />
 
       {/* Mission */}
-      <section className="container-prose py-16 md:py-20">
+      <section className="container-prose py-16">
         <SectionHeading eyebrow="Mission" title="Wofür wir stehen" color="grape" center />
-        <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-3">
           {MISSION.map((m) => (
-            <div
-              key={m.t}
-              className={`rounded-[1.75rem] border-2 border-ink p-7 shadow-pop transition-transform duration-150 hover:rotate-0 ${m.bg} ${m.rot}`}
-            >
-              <span className="flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-ink bg-white text-2xl">
-                {m.emoji}
-              </span>
-              <h3 className="mt-5 font-display text-2xl font-bold text-ink">{m.t}</h3>
-              <p className="mt-3 leading-relaxed text-ink/75">{m.d}</p>
+            <div key={m.t} className="rounded-xl border border-ink/10 bg-white p-7">
+              <span className={`font-display text-sm font-bold ${m.c}`}>{m.n}</span>
+              <h3 className="mt-2 font-display text-2xl font-bold text-ink">{m.t}</h3>
+              <p className="mt-3 leading-relaxed text-ink/70">{m.d}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Team (compact) */}
-      <Drip top="text-cream" bottom="bg-leaf-tint" />
-      <section className="bg-leaf-tint">
-        <div className="container-prose py-16 md:py-20">
+      {/* Team */}
+      <section className="border-t border-ink/10 bg-cream-deep">
+        <div className="container-prose py-16">
           <SectionHeading
             eyebrow="Das Team"
             title="Wer ACE AROund the Cake macht"
@@ -128,14 +110,13 @@ export default function About() {
             center
           />
           <div className="mt-12">
-            <TeamGrid compact />
+            <TeamGrid />
           </div>
         </div>
       </section>
-      <Drip top="text-leaf-tint" bottom="bg-cream" />
 
       {/* FAQ */}
-      <section className="container-prose py-16 md:py-20">
+      <section className="container-prose py-16">
         <SectionHeading eyebrow="FAQ" title="Häufige Fragen" color="frosting" center />
         <div className="mt-12">
           <FaqAccordion />
@@ -148,7 +129,6 @@ export default function About() {
           </Link>
         </div>
       </section>
-      <Drip top="text-cream" bottom="bg-ink" />
     </>
   )
 }

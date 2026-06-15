@@ -1,36 +1,39 @@
 import { TEAM, type TeamColor } from '../data/team'
 
-const swatch: Record<TeamColor, string> = {
-  grape: 'bg-grape text-white',
-  leaf: 'bg-leaf text-white',
-  frosting: 'bg-frosting text-ink',
-  ink: 'bg-ink text-white',
+const accentBar: Record<TeamColor, string> = {
+  grape: 'bg-grape',
+  leaf: 'bg-leaf',
+  frosting: 'bg-frosting',
+  ink: 'bg-ink',
 }
 
-export default function TeamGrid({ compact = false }: { compact?: boolean }) {
+const roleText: Record<TeamColor, string> = {
+  grape: 'text-grape',
+  leaf: 'text-leaf',
+  frosting: 'text-frosting',
+  ink: 'text-ink',
+}
+
+export default function TeamGrid() {
   return (
-    <div
-      className={
-        compact
-          ? 'grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4'
-          : 'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3'
-      }
-    >
+    <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
       {TEAM.map((member) => (
-        <div
+        <article
           key={member.name}
-          className="group flex items-center gap-4 rounded-3xl border-2 border-ink bg-white p-4 shadow-pop-sm transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-pop"
+          className="flex overflow-hidden rounded-xl border border-ink/10 bg-white transition-colors hover:border-ink/25"
         >
-          <div
-            className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-ink font-display text-2xl font-bold transition-transform duration-150 group-hover:-rotate-6 ${swatch[member.color]}`}
-          >
-            {member.name[0]}
+          <span className={`w-1.5 shrink-0 ${accentBar[member.accent]}`} aria-hidden />
+          <div className="p-6">
+            <div className="flex flex-wrap items-baseline gap-x-3">
+              <h3 className="font-display text-xl font-bold text-ink">{member.name}</h3>
+              <span className="text-sm font-semibold text-ink/45">{member.pronouns}</span>
+            </div>
+            <p className={`mt-1 text-sm font-bold uppercase tracking-wide ${roleText[member.accent]}`}>
+              {member.role}
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-ink/70">{member.bio}</p>
           </div>
-          <div className="min-w-0">
-            <p className="font-display text-lg font-bold text-ink">{member.name}</p>
-            <p className="text-sm leading-snug text-ink/60">{member.role}</p>
-          </div>
-        </div>
+        </article>
       ))}
     </div>
   )

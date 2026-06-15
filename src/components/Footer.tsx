@@ -2,20 +2,29 @@ import { Link } from 'react-router-dom'
 import { NAV_LINKS, SOCIAL, getEmail } from '../data/site'
 import { InstagramIcon, YoutubeIcon, DiscordIcon, MailIcon } from './Icons'
 
+const MORE_LINKS = [
+  { to: '/podcast', label: 'Alle Folgen' },
+  { to: '/unterstuetzen', label: 'Spenden' },
+  { to: '/unterstuetzen', label: 'Mitmachen' },
+  { to: '/kontakt', label: 'Kontakt' },
+]
+
 export default function Footer() {
   return (
     <footer className="bg-ink text-cream">
-      <div className="container-prose grid grid-cols-1 gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
+      {/* Accent bar */}
+      <div className="h-1.5 w-full bg-gradient-to-r from-grape via-frosting to-leaf" />
+
+      <div className="container-prose grid grid-cols-1 gap-12 py-16 md:grid-cols-[1.6fr_1fr_1fr]">
         <div>
           <Link to="/" className="flex items-center gap-3">
-            <img src="/logo.png" alt="" className="h-14 w-14 object-contain" />
+            <img src="/logo.png" alt="" className="h-12 w-12 object-contain" />
             <span className="font-display text-xl font-bold leading-tight">
               ACE AROund <span className="text-frosting">the Cake</span>
             </span>
           </Link>
-          <p className="mt-5 max-w-sm text-sm leading-relaxed text-cream/70">
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-cream/65">
             Der Podcast von und für Menschen auf dem aromantischen und/oder asexuellen Spektrum.
-            Über Identitäten, Community, Repräsentation – und ein Stück Kuchen.
           </p>
           <div className="mt-6 flex gap-3">
             <SocialLink href={SOCIAL.instagram.url} label="Instagram">
@@ -34,7 +43,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="font-display text-base font-bold text-frosting">Seiten</h3>
+          <h3 className="text-xs font-bold uppercase tracking-wider text-cream/45">Seiten</h3>
           <ul className="mt-4 space-y-2.5 text-sm">
             {NAV_LINKS.map((link) => (
               <li key={link.to}>
@@ -47,36 +56,31 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="font-display text-base font-bold text-frosting">Mehr</h3>
+          <h3 className="text-xs font-bold uppercase tracking-wider text-cream/45">Mehr</h3>
           <ul className="mt-4 space-y-2.5 text-sm">
-            <li>
-              <Link to="/podcast" className="text-cream/75 transition-colors hover:text-frosting">
-                Alle Folgen
-              </Link>
-            </li>
-            <li>
-              <Link to="/unterstuetzen" className="text-cream/75 transition-colors hover:text-frosting">
-                Mitmachen & Spenden
-              </Link>
-            </li>
-            <li>
-              <Link to="/impressum" className="text-cream/75 transition-colors hover:text-frosting">
-                Impressum
-              </Link>
-            </li>
-            <li>
-              <Link to="/datenschutz" className="text-cream/75 transition-colors hover:text-frosting">
-                Datenschutz
-              </Link>
-            </li>
+            {MORE_LINKS.map((link) => (
+              <li key={link.label}>
+                <Link to={link.to} className="text-cream/75 transition-colors hover:text-frosting">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </div>
 
+      {/* Bottom bar with legal links */}
       <div className="border-t border-white/10">
-        <div className="container-prose flex flex-col items-center justify-between gap-2 py-6 text-xs text-cream/50 sm:flex-row">
+        <div className="container-prose flex flex-col items-center justify-between gap-3 py-6 text-xs text-cream/55 sm:flex-row">
           <p>© {new Date().getFullYear()} ACE AROund the Cake. Ein ehrenamtliches Projekt.</p>
-          <p>Mit 🍰 und viel Herz gemacht.</p>
+          <div className="flex gap-5">
+            <Link to="/impressum" className="transition-colors hover:text-frosting">
+              Impressum
+            </Link>
+            <Link to="/datenschutz" className="transition-colors hover:text-frosting">
+              Datenschutz
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
@@ -98,7 +102,7 @@ function SocialLink({
       target={href.startsWith('mailto') ? undefined : '_blank'}
       rel="noreferrer"
       aria-label={label}
-      className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-cream transition-colors hover:bg-frosting hover:text-ink"
+      className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-cream transition-colors hover:bg-frosting hover:text-ink"
     >
       {children}
     </a>

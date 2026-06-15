@@ -81,6 +81,36 @@ export const YoutubeIcon = (props: IconProps) => (
   </svg>
 )
 
+export const GridIcon = (props: IconProps) => (
+  <svg {...base(props)}>
+    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+  </svg>
+)
+
+export const ListIcon = (props: IconProps) => (
+  <svg {...base(props)}>
+    <path d="M8 6h13M8 12h13M8 18h13" />
+    <circle cx="3.5" cy="6" r="1.2" fill="currentColor" stroke="none" />
+    <circle cx="3.5" cy="12" r="1.2" fill="currentColor" stroke="none" />
+    <circle cx="3.5" cy="18" r="1.2" fill="currentColor" stroke="none" />
+  </svg>
+)
+
+export const ChevronLeft = (props: IconProps) => (
+  <svg {...base(props)}>
+    <path d="m15 18-6-6 6-6" />
+  </svg>
+)
+
+export const ChevronRight = (props: IconProps) => (
+  <svg {...base(props)}>
+    <path d="m9 18 6-6-6-6" />
+  </svg>
+)
+
 export const DiscordIcon = (props: IconProps) => (
   <svg {...base(props)} fill="currentColor" stroke="none">
     <path d="M19.3 5.4A16.6 16.6 0 0 0 15.1 4l-.3.5c1.4.4 2.6 1 3.7 1.7a13.6 13.6 0 0 0-12 0C7.6 5.5 8.9 4.9 10.2 4.5L9.9 4a16.6 16.6 0 0 0-4.2 1.4C3 9.3 2.2 13.1 2.5 16.8A16.8 16.8 0 0 0 7.7 19l.7-1c-.6-.2-1.2-.5-1.7-.8l.4-.3a11.9 11.9 0 0 0 10 0l.4.3c-.5.3-1.1.6-1.7.8l.7 1a16.7 16.7 0 0 0 5.2-2.2c.4-4.3-.7-8-3.1-11.4ZM9.3 14.5c-.8 0-1.5-.8-1.5-1.7s.7-1.7 1.5-1.7 1.5.8 1.5 1.7-.7 1.7-1.5 1.7Zm5.4 0c-.8 0-1.5-.8-1.5-1.7s.7-1.7 1.5-1.7 1.5.8 1.5 1.7-.7 1.7-1.5 1.7Z" />

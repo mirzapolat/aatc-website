@@ -12,8 +12,8 @@ export default function FaqAccordion() {
         return (
           <div
             key={item.question}
-            className={`overflow-hidden rounded-3xl border-2 bg-white transition-all duration-150 ${
-              isOpen ? 'border-ink shadow-pop' : 'border-ink/10'
+            className={`overflow-hidden rounded-xl border bg-white transition-colors duration-150 ${
+              isOpen ? 'border-ink/25' : 'border-ink/10'
             }`}
           >
             <button

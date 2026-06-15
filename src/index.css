@@ -18,25 +18,11 @@
   --color-frosting-soft: #f7ab57;
   --color-frosting-tint: #fdeed9;
 
-  --color-cream: #fff9f0; /* warm page background */
-  --color-cream-deep: #fdf1e3;
+  --color-cream: #fffdf9; /* warm page background */
+  --color-cream-deep: #fbf3e8;
 
   --font-display: 'Fraunces', 'Georgia', serif;
   --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif;
-}
-
-/* ── Inked offset shadows (echo the logo's bold outlines) ───────────────── */
-@utility shadow-pop {
-  box-shadow: 4px 4px 0 0 var(--color-ink);
-}
-@utility shadow-pop-sm {
-  box-shadow: 2px 2px 0 0 var(--color-ink);
-}
-@utility shadow-pop-lg {
-  box-shadow: 7px 7px 0 0 var(--color-ink);
-}
-@utility shadow-pop-none {
-  box-shadow: 0 0 0 0 var(--color-ink);
 }
 
 @layer base {
@@ -52,7 +38,7 @@
   }
 
   ::selection {
-    background-color: var(--color-frosting);
+    background-color: var(--color-grape);
     color: white;
   }
 
@@ -71,44 +57,34 @@
     @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
 
-  /* Buttons — rounded "stickers" with an ink edge + offset shadow */
+  /* Buttons — clean, lightly rounded, no decoration */
   .btn,
   .btn-primary,
   .btn-accent,
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink px-6 py-3 text-base font-extrabold transition-all duration-150 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-grape;
-    box-shadow: 4px 4px 0 0 var(--color-ink);
-  }
-  .btn:hover,
-  .btn-primary:hover,
-  .btn-accent:hover,
-  .btn-ghost:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 0 var(--color-ink);
-  }
-  .btn:active,
-  .btn-primary:active,
-  .btn-accent:active,
-  .btn-ghost:active {
-    transform: translate(0, 0);
-    box-shadow: 2px 2px 0 0 var(--color-ink);
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-base font-bold transition-colors duration-150 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-grape;
   }
   .btn-primary {
-    @apply bg-grape text-white;
+    @apply bg-grape text-white hover:bg-grape-soft;
   }
   .btn-accent {
-    @apply bg-frosting text-ink;
+    @apply bg-frosting text-ink hover:bg-frosting-soft;
   }
   .btn-ghost {
-    @apply bg-white text-ink;
+    @apply border border-ink/20 bg-transparent text-ink hover:border-ink/40 hover:bg-ink/[0.03];
   }
 
-  /* Small category / tag label (not used for headings) */
+  /* Surface card */
+  .card {
+    @apply rounded-xl border border-ink/10 bg-white;
+  }
+
+  /* Small category / tag label */
   .tag {
-    @apply inline-flex items-center rounded-full border border-ink/15 px-3 py-1 text-xs font-bold;
+    @apply inline-flex items-center rounded-md px-2.5 py-1 text-xs font-bold;
   }
 
-  /* Styling for HTML rendered from the CMS / legal pages. */
+  /* Rendered HTML from the CMS / legal pages. */
   .prose-content :where(p) {
     @apply mb-5 leading-relaxed;
   }
@@ -128,34 +104,11 @@
     @apply my-6 border-l-4 border-frosting pl-5 italic text-ink/70;
   }
   .prose-content :where(img) {
-    @apply my-6 rounded-2xl;
+    @apply my-6 rounded-xl;
   }
-}
-
-/* Subtle dotted "sprinkle" texture */
-.bg-dots {
-  background-image: radial-gradient(rgba(25, 33, 76, 0.07) 1.4px, transparent 1.4px);
-  background-size: 22px 22px;
-}
-
-/* Decorative blob wobble used on hero artwork */
-@keyframes float-slow {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-3deg);
-  }
-  50% {
-    transform: translateY(-14px) rotate(-1deg);
-  }
-}
-.animate-float-slow {
-  animation: float-slow 7s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-float-slow {
-    animation: none;
-  }
   html {
     scroll-behavior: auto;
   }
