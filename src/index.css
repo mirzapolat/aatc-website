@@ -1,0 +1,162 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Brand palette derived from the logo */
+  --color-ink: #19214c; /* deep navy */
+  --color-ink-700: #2a3470;
+  --color-ink-300: #8b91b8;
+
+  --color-grape: #7f0097; /* dragon purple */
+  --color-grape-soft: #a83cc0;
+  --color-grape-tint: #f3e3f7;
+
+  --color-leaf: #5e8a29; /* frog green */
+  --color-leaf-soft: #7bae3d;
+  --color-leaf-tint: #eaf2dd;
+
+  --color-frosting: #f29024; /* cake drip orange */
+  --color-frosting-soft: #f7ab57;
+  --color-frosting-tint: #fdeed9;
+
+  --color-cream: #fff9f0; /* warm page background */
+  --color-cream-deep: #fdf1e3;
+
+  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ── Inked offset shadows (echo the logo's bold outlines) ───────────────── */
+@utility shadow-pop {
+  box-shadow: 4px 4px 0 0 var(--color-ink);
+}
+@utility shadow-pop-sm {
+  box-shadow: 2px 2px 0 0 var(--color-ink);
+}
+@utility shadow-pop-lg {
+  box-shadow: 7px 7px 0 0 var(--color-ink);
+}
+@utility shadow-pop-none {
+  box-shadow: 0 0 0 0 var(--color-ink);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-frosting);
+    color: white;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .container-prose {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  /* Buttons — rounded "stickers" with an ink edge + offset shadow */
+  .btn,
+  .btn-primary,
+  .btn-accent,
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink px-6 py-3 text-base font-extrabold transition-all duration-150 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-grape;
+    box-shadow: 4px 4px 0 0 var(--color-ink);
+  }
+  .btn:hover,
+  .btn-primary:hover,
+  .btn-accent:hover,
+  .btn-ghost:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 0 var(--color-ink);
+  }
+  .btn:active,
+  .btn-primary:active,
+  .btn-accent:active,
+  .btn-ghost:active {
+    transform: translate(0, 0);
+    box-shadow: 2px 2px 0 0 var(--color-ink);
+  }
+  .btn-primary {
+    @apply bg-grape text-white;
+  }
+  .btn-accent {
+    @apply bg-frosting text-ink;
+  }
+  .btn-ghost {
+    @apply bg-white text-ink;
+  }
+
+  /* Small category / tag label (not used for headings) */
+  .tag {
+    @apply inline-flex items-center rounded-full border border-ink/15 px-3 py-1 text-xs font-bold;
+  }
+
+  /* Styling for HTML rendered from the CMS / legal pages. */
+  .prose-content :where(p) {
+    @apply mb-5 leading-relaxed;
+  }
+  .prose-content :where(h2) {
+    @apply mb-3 mt-9 font-display text-2xl font-bold text-ink;
+  }
+  .prose-content :where(h3) {
+    @apply mb-2 mt-6 font-display text-xl font-bold text-ink;
+  }
+  .prose-content :where(a) {
+    @apply font-semibold text-grape underline;
+  }
+  .prose-content :where(ul) {
+    @apply mb-5 list-disc space-y-2 pl-6;
+  }
+  .prose-content :where(blockquote) {
+    @apply my-6 border-l-4 border-frosting pl-5 italic text-ink/70;
+  }
+  .prose-content :where(img) {
+    @apply my-6 rounded-2xl;
+  }
+}
+
+/* Subtle dotted "sprinkle" texture */
+.bg-dots {
+  background-image: radial-gradient(rgba(25, 33, 76, 0.07) 1.4px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+
+/* Decorative blob wobble used on hero artwork */
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(-1deg);
+  }
+}
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
