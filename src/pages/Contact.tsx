@@ -4,6 +4,7 @@ import Reveal from '../components/Reveal'
 import FloatingBoxes from '../components/FloatingBoxes'
 import { Kicker } from '../components/ui'
 import { MailIcon, InstagramIcon, DiscordIcon, ArrowRight } from '../components/Icons'
+import DiscordNotice from '../components/DiscordNotice'
 
 export default function Contact() {
   // The address is only assembled on user interaction so it never appears as a
@@ -72,16 +73,14 @@ export default function Contact() {
                 Auf Instagram folgen
                 <ArrowRight className="ml-auto h-4 w-4 text-ink/30 transition-transform group-hover:translate-x-1" />
               </a>
-              <a
-                href={SOCIAL.discord.url}
-                target="_blank"
-                rel="noreferrer"
+              <DiscordNotice
+                label="Discord-Hinweis auf Kontaktseite öffnen"
                 className="group flex items-center gap-3 rounded-lg border border-ink/15 px-4 py-3 font-bold text-ink transition-colors hover:border-ink/40 hover:bg-cream-deep"
               >
                 <DiscordIcon className="h-5 w-5 text-grape" />
                 Discord beitreten
                 <ArrowRight className="ml-auto h-4 w-4 text-ink/30 transition-transform group-hover:translate-x-1" />
-              </a>
+              </DiscordNotice>
             </div>
           </div>
           </Reveal>

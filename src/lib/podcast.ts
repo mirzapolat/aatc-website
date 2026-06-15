@@ -1,24 +1,21 @@
-// Podcast data access layer.
-//
-// Today this returns the curated mock episodes from src/data/episodes.ts so the
-// UI is fully functional offline. To go live with the real Acast feed:
-//
-//   1. Set RSS_FEED_URL in src/data/platforms.ts to the real Acast feed.
-//   2. Flip USE_LIVE_FEED to `true`.
-//   3. Because browsers block cross-origin RSS requests, point RSS_FETCH_URL at
-//      a proxy you control (a tiny serverless function that fetches the feed and
-//      returns it with permissive CORS headers) — or pre-build a JSON file at
-//      deploy time and fetch that instead.
-//
-// `parseEpisodesFromRss` already maps the standard RSS + iTunes podcast tags
-// onto our Episode shape, so the rest of the app needs no changes.
+// Podcast data access layer. The app fetches Acast through a same-origin
+// endpoint so Vercel and the Docker server can both update episodes at runtime.
 
 import { EPISODES, type Episode } from '../data/episodes'
-import { RSS_FEED_URL } from '../data/platforms'
 
-const USE_LIVE_FEED = false
-// e.g. `https://your-proxy.example.com/?url=${encodeURIComponent(RSS_FEED_URL)}`
-const RSS_FETCH_URL = RSS_FEED_URL
+const RSS_FETCH_URL = '/api/rss'
+
+type EpisodeSection = 'description' | 'contentNotes' | 'shownotes' | 'chapters' | 'transcript' | 'contributors'
+
+interface ParsedDescription {
+  description: string
+  descriptionHtml: string
+  shownotesHtml?: string
+  chaptersHtml?: string
+  transcriptHtml?: string
+  transcriptUrl?: string
+  contentNotes?: string[]
+}
 
 function slugify(input: string): string {
   return input
@@ -31,29 +28,205 @@ function slugify(input: string): string {
     .replace(/(^-|-$)/g, '')
 }
 
+function getChildText(item: Element, localName: string): string {
+  const directChild = Array.from(item.children).find((child) => child.localName === localName)
+  return directChild?.textContent?.trim() ?? ''
+}
+
+function getEpisodeNumber(item: Element, fallback: number): number {
+  const episodeTag = getChildText(item, 'episode')
+  const fromTag = Number.parseInt(episodeTag, 10)
+  if (Number.isFinite(fromTag)) return fromTag
+
+  const title = getChildText(item, 'title')
+  const numberMatch = title.match(/^(\d+)/)
+  return numberMatch ? Number(numberMatch[1]) : fallback
+}
+
+function normalizeText(input: string): string {
+  return input.replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim()
+}
+
+function stripHtml(input: string): string {
+  const doc = new DOMParser().parseFromString(input, 'text/html')
+  return normalizeText(doc.body.textContent ?? '')
+}
+
+function escapeHtml(input: string): string {
+  const div = document.createElement('div')
+  div.textContent = input
+  return div.innerHTML
+}
+
+function isEmptyElement(element: Element): boolean {
+  return element.tagName.toLowerCase() === 'br' || normalizeText(element.textContent ?? '') === ''
+}
+
+function matchSection(text: string): { section: EpisodeSection; remainder: string } | null {
+  const normalized = normalizeText(text)
+  const patterns: Array<[EpisodeSection, RegExp]> = [
+    ['description', /^folgenbeschreibung\s*:?\s*(.*)$/i],
+    ['contentNotes', /^content notes?\s*:?\s*(.*)$/i],
+    ['shownotes', /^shownotes?\s*:?\s*(.*)$/i],
+    ['chapters', /^(?:kapitel|kapitelmarken|chapters?)\s*:?\s*(.*)$/i],
+    ['transcript', /^(?:transkript|transcript)\b\s*:?\s*(.*)$/i],
+    ['contributors', /^mitwirkende\s*:?\s*(.*)$/i],
+  ]
+
+  for (const [section, pattern] of patterns) {
+    const match = normalized.match(pattern)
+    if (match) return { section, remainder: match[1]?.trim() ?? '' }
+  }
+
+  return null
+}
+
+function sectionHtml(elements: Element[]): string {
+  return elements.map((element) => element.outerHTML).join('').trim()
+}
+
+function textToParagraphHtml(text: string): string {
+  return text ? `<p>${escapeHtml(text)}</p>` : ''
+}
+
+function getContentNoteItems(html: string): string[] {
+  const doc = new DOMParser().parseFromString(html, 'text/html')
+  const listItems = Array.from(doc.querySelectorAll('li'))
+    .map((item) => normalizeText(item.textContent ?? ''))
+    .filter(Boolean)
+
+  if (listItems.length) return listItems
+
+  const paragraphs = Array.from(doc.querySelectorAll('p'))
+    .map((item) => normalizeText(item.textContent ?? ''))
+    .filter(Boolean)
+
+  const sourceItems = paragraphs.length ? paragraphs : [normalizeText(doc.body.textContent ?? '')]
+
+  return sourceItems.flatMap((item) =>
+    item
+      .split(/[,;]/)
+      .map((part) => part.trim())
+      .filter(Boolean),
+  )
+}
+
+function findTranscriptElement(elements: Element[]): { html?: string; url?: string } {
+  const transcriptElement = elements.find((element) => {
+    const text = normalizeText(element.textContent ?? '').toLowerCase()
+    const href = element.querySelector('a[href]')?.getAttribute('href') ?? ''
+
+    return (
+      href.includes('transkripte') ||
+      text.includes('das transkript') ||
+      text.includes('transkript der podcastfolge') ||
+      text.includes('transcript of this episode')
+    )
+  })
+
+  if (!transcriptElement) return {}
+
+  const link = transcriptElement.querySelector('a[href]')
+  return {
+    html: transcriptElement.outerHTML,
+    url: link?.getAttribute('href') ?? undefined,
+  }
+}
+
+function parseDescriptionHtml(rawHtml: string): ParsedDescription {
+  const doc = new DOMParser().parseFromString(rawHtml, 'text/html')
+  const hr = doc.body.querySelector('hr')
+
+  if (hr) {
+    let sibling = hr.nextSibling
+    while (sibling) {
+      const next = sibling.nextSibling
+      sibling.remove()
+      sibling = next
+    }
+    hr.remove()
+  }
+
+  const elements = Array.from(doc.body.children)
+  const sections: Record<EpisodeSection | 'preamble', Element[]> = {
+    preamble: [],
+    description: [],
+    contentNotes: [],
+    shownotes: [],
+    chapters: [],
+    transcript: [],
+    contributors: [],
+  }
+
+  const transcript = findTranscriptElement(elements)
+  let current: EpisodeSection | 'preamble' = 'preamble'
+
+  for (const element of elements) {
+    if (isEmptyElement(element)) continue
+
+    const marker = matchSection(element.textContent ?? '')
+    if (marker) {
+      current = marker.section
+      if (marker.remainder) {
+        const parsedRemainder = new DOMParser().parseFromString(
+          textToParagraphHtml(marker.remainder),
+          'text/html',
+        ).body.firstElementChild
+        if (parsedRemainder) sections[current].push(parsedRemainder)
+      }
+      continue
+    }
+
+    sections[current].push(element)
+  }
+
+  const hasDescriptionSection = sections.description.length > 0
+  const descriptionHtml = sectionHtml(hasDescriptionSection ? sections.description : sections.preamble)
+  const contentNotesHtml = sectionHtml(sections.contentNotes)
+  const shownotesHtml = sectionHtml(sections.shownotes)
+  const chaptersHtml = sectionHtml(sections.chapters)
+  const transcriptHtml = sectionHtml(sections.transcript) || transcript.html
+
+  return {
+    description: stripHtml(descriptionHtml || rawHtml),
+    descriptionHtml,
+    shownotesHtml: shownotesHtml || undefined,
+    chaptersHtml: chaptersHtml || undefined,
+    transcriptHtml: transcriptHtml || undefined,
+    transcriptUrl: transcript.url,
+    contentNotes: contentNotesHtml ? getContentNoteItems(contentNotesHtml) : undefined,
+  }
+}
+
 /** Maps an Acast/iTunes RSS document onto our Episode[] shape. */
 export function parseEpisodesFromRss(xml: string): Episode[] {
   const doc = new DOMParser().parseFromString(xml, 'application/xml')
   const items = Array.from(doc.querySelectorAll('item'))
 
   return items.map((item, idx) => {
-    const get = (tag: string) => item.querySelector(tag)?.textContent?.trim() ?? ''
-    const title = get('title')
-    const numberMatch = title.match(/^(\d+)/)
-    const number = numberMatch ? Number(numberMatch[1]) : items.length - idx
-    const description = get('description') || get('summary')
+    const title = getChildText(item, 'title')
+    const number = getEpisodeNumber(item, items.length - idx)
+    const description = getChildText(item, 'description') || getChildText(item, 'summary')
+    const parsedDescription = parseDescriptionHtml(description)
+    const pubDate = getChildText(item, 'pubDate')
 
     return {
       number,
       slug: slugify(title) || `folge-${number}`,
-      title: title.replace(/^\d+:\s*/, ''),
-      date: new Date(get('pubDate') || Date.now()).toISOString().slice(0, 10),
-      duration: get('duration') || undefined,
+      title: title.replace(/^\d+\s*[-:–—.]\s*/, ''),
+      date: new Date(pubDate || Date.now()).toISOString().slice(0, 10),
+      duration: getChildText(item, 'duration') || undefined,
       categories: Array.from(item.querySelectorAll('category'))
         .map((c) => c.textContent?.trim() ?? '')
         .filter(Boolean),
-      excerpt: description.replace(/<[^>]+>/g, '').slice(0, 180),
-      description,
+      excerpt: parsedDescription.description.slice(0, 180),
+      description: parsedDescription.description,
+      descriptionHtml: parsedDescription.descriptionHtml,
+      shownotesHtml: parsedDescription.shownotesHtml,
+      chaptersHtml: parsedDescription.chaptersHtml,
+      transcriptHtml: parsedDescription.transcriptHtml,
+      transcriptUrl: parsedDescription.transcriptUrl,
+      contentNotes: parsedDescription.contentNotes,
       hosts: [],
       audioUrl: item.querySelector('enclosure')?.getAttribute('url') ?? undefined,
     }
@@ -61,7 +234,6 @@ export function parseEpisodesFromRss(xml: string): Episode[] {
 }
 
 export async function fetchEpisodes(): Promise<Episode[]> {
-  if (!USE_LIVE_FEED) return EPISODES
   try {
     const res = await fetch(RSS_FETCH_URL)
     if (!res.ok) throw new Error(`RSS request failed: ${res.status}`)

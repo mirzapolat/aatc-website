@@ -11,6 +11,11 @@ export interface Episode {
   categories: string[]
   excerpt: string
   description: string
+  descriptionHtml?: string
+  shownotesHtml?: string
+  chaptersHtml?: string
+  transcriptHtml?: string
+  transcriptUrl?: string
   hosts: string[]
   contentNotes?: string[]
   audioUrl?: string

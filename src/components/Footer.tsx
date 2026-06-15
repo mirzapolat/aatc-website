@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { NAV_LINKS, SOCIAL, getEmail } from '../data/site'
 import { InstagramIcon, YoutubeIcon, DiscordIcon, MailIcon } from './Icons'
+import DiscordNotice from './DiscordNotice'
 
 const MORE_LINKS = [
   { to: '/podcast', label: 'Alle Folgen' },
@@ -33,9 +34,12 @@ export default function Footer() {
             <SocialLink href={SOCIAL.youtube.url} label="YouTube">
               <YoutubeIcon className="h-5 w-5" />
             </SocialLink>
-            <SocialLink href={SOCIAL.discord.url} label="Discord">
+            <DiscordNotice
+              label="Discord-Hinweis im Footer öffnen"
+              className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-cream transition-colors hover:bg-frosting hover:text-ink"
+            >
               <DiscordIcon className="h-5 w-5" />
-            </SocialLink>
+            </DiscordNotice>
             <SocialLink href={`mailto:${getEmail()}`} label="E-Mail">
               <MailIcon className="h-5 w-5" />
             </SocialLink>

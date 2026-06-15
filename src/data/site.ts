@@ -20,13 +20,14 @@ export const SOCIAL = {
   },
   discord: {
     label: 'Discord',
-    handle: 'Aspec* German – #ace-around-the-cake',
-    url: 'https://discord.gg/',
+    handle: '#ace-around-the-cake',
+    url: 'https://discord.gg/HnkcTgX',
+    supportUrl: 'https://aspecgerman.de/',
   },
   youtube: {
     label: 'YouTube',
     handle: 'ACE AROund the Cake',
-    url: 'https://youtube.com/',
+    url: 'https://www.youtube.com/@acearoundthecake',
   },
 } as const
 

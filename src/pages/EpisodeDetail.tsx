@@ -1,9 +1,10 @@
+import DOMPurify from 'dompurify'
 import { Link, useParams } from 'react-router-dom'
-import { getEpisodeBySlug, EPISODES } from '../data/episodes'
-import { PLATFORMS } from '../data/platforms'
+import AudioPlayer from '../components/AudioPlayer'
 import FloatingBoxes from '../components/FloatingBoxes'
 import { Pill } from '../components/ui'
-import { ArrowRight, PlayIcon } from '../components/Icons'
+import { ArrowRight } from '../components/Icons'
+import { useEpisodes } from '../lib/useEpisodes'
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' })
@@ -11,9 +12,19 @@ function formatDate(iso: string) {
 
 export default function EpisodeDetail() {
   const { slug } = useParams()
-  const episode = slug ? getEpisodeBySlug(slug) : undefined
+  const { episodes, isLoading } = useEpisodes()
+  const episode = slug ? episodes.find((item) => item.slug === slug) : undefined
 
   if (!episode) {
+    if (isLoading) {
+      return (
+        <div className="container-prose py-24 text-center">
+          <h1 className="font-display text-3xl font-bold text-ink">Folge wird geladen</h1>
+          <p className="mt-3 text-ink/60">Die aktuellen Episoden werden gerade von Acast geholt.</p>
+        </div>
+      )
+    }
+
     return (
       <div className="container-prose py-24 text-center">
         <h1 className="font-display text-3xl font-bold text-ink">Folge nicht gefunden</h1>
@@ -24,9 +35,9 @@ export default function EpisodeDetail() {
     )
   }
 
-  const index = EPISODES.findIndex((e) => e.slug === episode.slug)
-  const prev = EPISODES[index + 1]
-  const next = EPISODES[index - 1]
+  const index = episodes.findIndex((e) => e.slug === episode.slug)
+  const prev = episodes[index + 1]
+  const next = episodes[index - 1]
 
   return (
     <article>
@@ -63,62 +74,33 @@ export default function EpisodeDetail() {
       <div className="container-prose grid grid-cols-1 gap-12 py-12 lg:grid-cols-[1.6fr_1fr]">
         {/* Main column */}
         <div className="space-y-10">
-          {/* Player placeholder */}
-          <div className="rounded-xl border border-ink/10 bg-white p-6">
-            <div className="flex items-center gap-4">
-              <button className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-grape text-white transition-colors hover:bg-grape-soft">
-                <PlayIcon className="h-6 w-6" />
-              </button>
-              <div className="flex-1">
-                <p className="text-sm font-bold text-ink/55">Jetzt anhören</p>
-                <p className="font-display text-lg font-bold text-ink">Folge {episode.number}</p>
-              </div>
+          {episode.audioUrl ? (
+            <AudioPlayer
+              src={episode.audioUrl}
+              title={episode.title}
+              eyebrow={`Folge ${episode.number}`}
+            />
+          ) : (
+            <div className="rounded-xl border border-ink/10 bg-white p-6">
+              <p className="text-sm font-bold text-ink/55">Jetzt anhören</p>
+              <p className="font-display text-lg font-bold text-ink">Folge {episode.number}</p>
+              <p className="mt-4 text-ink/60">Für diese Folge ist im RSS-Feed keine Audiodatei hinterlegt.</p>
             </div>
-            <div className="mt-5 h-1.5 w-full rounded-full bg-ink/10">
-              <div className="h-full w-1/4 rounded-full bg-grape" />
-            </div>
-            <p className="mt-3 text-xs text-ink/50">Audio wird über den Acast-RSS-Feed eingebunden.</p>
-          </div>
+          )}
 
           {/* Description */}
           <section>
             <h2 className="font-display text-2xl font-bold text-ink">Über diese Folge</h2>
-            <p className="mt-4 text-lg leading-relaxed text-ink/75">{episode.description}</p>
+            {episode.descriptionHtml ? (
+              <HtmlBlock html={episode.descriptionHtml} className="mt-4 text-lg text-ink/75" />
+            ) : (
+              <p className="mt-4 text-lg leading-relaxed text-ink/75">{episode.description}</p>
+            )}
           </section>
-
-          <Section title="Shownotes">
-            <p className="text-ink/60">
-              Links, Quellen und Erwähnungen aus dieser Folge werden hier ergänzt.
-            </p>
-          </Section>
-
-          <Section title="Kapitel">
-            <p className="text-ink/60">
-              Kapitelmarken folgen – sie helfen, gezielt zu einzelnen Abschnitten zu springen.
-            </p>
-          </Section>
-
-          <Section title="Transkript">
-            <p className="text-ink/60">
-              Zu dieser Folge ist ein Transkript auf Deutsch und Englisch geplant. Sobald es
-              verfügbar ist, findest du es hier.
-            </p>
-          </Section>
         </div>
 
         {/* Sidebar */}
         <aside className="space-y-6">
-          {episode.hosts.length > 0 && (
-            <div className="rounded-xl border border-ink/10 bg-white p-6">
-              <h3 className="font-display text-lg font-bold text-ink">Mitwirkende</h3>
-              <ul className="mt-3 space-y-1 text-ink/70">
-                {episode.hosts.map((h) => (
-                  <li key={h}>{h}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-
           {episode.contentNotes && (
             <div className="rounded-xl border border-frosting/40 bg-frosting-tint p-6">
               <h3 className="font-display text-lg font-bold text-ink">Content Notes</h3>
@@ -130,22 +112,27 @@ export default function EpisodeDetail() {
             </div>
           )}
 
-          <div className="rounded-xl border border-ink/10 bg-white p-6">
-            <h3 className="font-display text-lg font-bold text-ink">Hören auf</h3>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {PLATFORMS.filter((p) => p.primary).map((p) => (
-                <a
-                  key={p.name}
-                  href={p.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-md border border-ink/15 px-3 py-1.5 text-sm font-bold text-ink transition-colors hover:border-ink/40 hover:text-grape"
-                >
-                  {p.name}
-                </a>
-              ))}
+          <Section title="Shownotes">
+            {episode.shownotesHtml ? (
+              <HtmlBlock html={episode.shownotesHtml} compact />
+            ) : (
+              <p className="text-ink/60">
+                Links, Quellen und Erwähnungen aus dieser Folge werden hier ergänzt.
+              </p>
+            )}
+          </Section>
+
+          {episode.hosts.length > 0 && (
+            <div className="rounded-xl border border-ink/10 bg-white p-6">
+              <h3 className="font-display text-lg font-bold text-ink">Mitwirkende</h3>
+              <ul className="mt-3 space-y-1 text-ink/70">
+                {episode.hosts.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
             </div>
-          </div>
+          )}
+
         </aside>
       </div>
 
@@ -175,6 +162,23 @@ export default function EpisodeDetail() {
         )}
       </nav>
     </article>
+  )
+}
+
+function HtmlBlock({
+  html,
+  className = '',
+  compact = false,
+}: {
+  html: string
+  className?: string
+  compact?: boolean
+}) {
+  return (
+    <div
+      className={`prose-content ${compact ? 'prose-content-compact text-sm text-ink/70' : ''} ${className}`}
+      dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(html) }}
+    />
   )
 }
 

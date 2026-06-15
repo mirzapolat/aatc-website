@@ -1,14 +1,15 @@
 import { Link } from 'react-router-dom'
-import { EPISODES } from '../data/episodes'
 import EpisodeCard from '../components/EpisodeCard'
 import TeamGrid from '../components/TeamGrid'
 import Reveal from '../components/Reveal'
 import FloatingBoxes from '../components/FloatingBoxes'
 import { SectionHeading, Kicker } from '../components/ui'
 import { PlayIcon, ArrowRight } from '../components/Icons'
+import { useEpisodes } from '../lib/useEpisodes'
 
 export default function Home() {
-  const latest = EPISODES.slice(0, 5)
+  const { episodes } = useEpisodes()
+  const latest = episodes.slice(0, 5)
 
   return (
     <>

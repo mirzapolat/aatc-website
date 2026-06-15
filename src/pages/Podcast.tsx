@@ -1,19 +1,25 @@
 import { useMemo, useState } from 'react'
-import { EPISODES, CATEGORIES } from '../data/episodes'
+import { CATEGORIES } from '../data/episodes'
 import EpisodeCard from '../components/EpisodeCard'
 import ListenPlatforms from '../components/ListenPlatforms'
 import Reveal from '../components/Reveal'
-import FloatingBoxes from '../components/FloatingBoxes'
-import { SectionHeading, Kicker } from '../components/ui'
-import { SearchIcon } from '../components/Icons'
+import { SectionHeading } from '../components/ui'
+import { RadioIcon, SearchIcon } from '../components/Icons'
+import { useEpisodes } from '../lib/useEpisodes'
 
 export default function Podcast() {
   const [query, setQuery] = useState('')
   const [activeCat, setActiveCat] = useState<string | null>(null)
+  const { episodes, isLoading } = useEpisodes()
+
+  const categories = useMemo(() => {
+    const feedCategories = Array.from(new Set(episodes.flatMap((ep) => ep.categories))).filter(Boolean)
+    return feedCategories.length ? feedCategories : [...CATEGORIES]
+  }, [episodes])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return EPISODES.filter((ep) => {
+    return episodes.filter((ep) => {
       const matchesCat = !activeCat || ep.categories.includes(activeCat)
       const matchesQuery =
         !q ||
@@ -23,34 +29,57 @@ export default function Podcast() {
         ep.categories.some((c) => c.toLowerCase().includes(q))
       return matchesCat && matchesQuery
     })
-  }, [query, activeCat])
+  }, [episodes, query, activeCat])
 
   return (
     <>
       {/* ── Listen everywhere ──────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-ink text-cream">
-        <FloatingBoxes tone="dark" />
-        <div className="container-prose relative z-10 grid grid-cols-1 items-center gap-12 py-16 md:py-20 lg:grid-cols-[1fr_0.85fr]">
+      <section className="relative overflow-hidden bg-cream">
+        <div className="absolute inset-x-0 top-0 h-2 bg-[linear-gradient(90deg,#7f0097_0%,#f29024_46%,#5e8a29_100%)]" />
+        <div
+          aria-hidden
+          className="absolute left-0 top-16 hidden h-72 w-28 rounded-r-lg bg-frosting-tint/70 lg:block"
+        />
+        <div
+          aria-hidden
+          className="absolute bottom-12 right-0 hidden h-56 w-24 rounded-l-lg bg-leaf-tint/80 lg:block"
+        />
+        <div className="container-prose relative grid grid-cols-1 items-center gap-10 py-14 md:py-18 lg:grid-cols-[minmax(0,0.92fr)_minmax(440px,1fr)] lg:py-20">
           <div className="animate-fade-up">
-            <Kicker color="frosting">Podcast hören</Kicker>
-            <h1 className="mt-6 font-display text-4xl font-bold leading-tight text-cream sm:text-5xl">
+            <div aria-hidden className="mb-8 flex h-12 items-end gap-1.5 text-grape">
+              {[26, 40, 18, 48, 32, 22, 42, 28, 36, 20, 44, 30].map((height, index) => (
+                <span
+                  key={index}
+                  className="w-2 rounded-sm bg-current opacity-80"
+                  style={{ height }}
+                />
+              ))}
+            </div>
+            <h1 className="max-w-2xl font-display text-4xl font-bold leading-[1.05] tracking-normal text-ink sm:text-5xl lg:text-6xl">
               Überall, wo du Podcasts hörst
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-cream/75">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/70 sm:text-xl">
               ACE AROund the Cake gibt es auf allen gängigen Plattformen. Wähle einfach deine
               bevorzugte App.
             </p>
-            <div className="mt-8 rounded-xl border border-cream/15 bg-white/5 p-5">
-              <p className="text-sm font-bold uppercase tracking-wide text-frosting">Auch im Radio</p>
-              <p className="mt-2 leading-relaxed text-cream/80">
-                In Kooperation mit <strong className="text-cream">RadaR – Radio Darmstadt</strong>{' '}
-                läuft jeden letzten Sonntag im Monat um 18 Uhr eine Folge zu einem A*-Thema.
-              </p>
+            <div className="mt-9 flex max-w-xl gap-4 border-l-4 border-frosting bg-white px-5 py-4 shadow-sm shadow-ink/5">
+              <span className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-full bg-ink text-frosting sm:flex">
+                <RadioIcon className="h-7 w-7" />
+              </span>
+              <span>
+                <p className="text-sm font-bold uppercase text-frosting">Auch im Radio</p>
+                <p className="mt-2 leading-relaxed text-ink/70">
+                  In Kooperation mit <strong className="text-ink">RadaR – Radio Darmstadt</strong>{' '}
+                  läuft jeden letzten Sonntag im Monat um 18 Uhr eine Folge zu einem A*-Thema.
+                </p>
+              </span>
             </div>
           </div>
 
-          <div className="animate-fade-up rounded-2xl bg-cream p-6 shadow-xl shadow-black/20 sm:p-7" style={{ animationDelay: '0.15s' }}>
-            <p className="mb-4 font-display text-lg font-bold text-ink">Direkt anhören</p>
+          <div
+            className="animate-fade-up"
+            style={{ animationDelay: '0.15s' }}
+          >
             <ListenPlatforms />
           </div>
         </div>
@@ -84,7 +113,7 @@ export default function Podcast() {
           <FilterChip active={activeCat === null} onClick={() => setActiveCat(null)}>
             Alle
           </FilterChip>
-          {CATEGORIES.map((cat) => (
+          {categories.map((cat) => (
             <FilterChip key={cat} active={activeCat === cat} onClick={() => setActiveCat(cat)}>
               {cat}
             </FilterChip>
@@ -93,7 +122,7 @@ export default function Podcast() {
 
         {/* Results */}
         <p className="mt-6 text-sm font-bold text-ink/50">
-          {filtered.length} {filtered.length === 1 ? 'Folge' : 'Folgen'}
+          {isLoading ? 'Aktualisiere Folgen...' : `${filtered.length} ${filtered.length === 1 ? 'Folge' : 'Folgen'}`}
         </p>
         <div className="mt-4 grid gap-4">
           {filtered.map((ep, i) => (
