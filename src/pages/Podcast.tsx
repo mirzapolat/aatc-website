@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react'
 import { EPISODES, CATEGORIES } from '../data/episodes'
 import EpisodeCard from '../components/EpisodeCard'
 import ListenPlatforms from '../components/ListenPlatforms'
+import Reveal from '../components/Reveal'
+import FloatingBoxes from '../components/FloatingBoxes'
 import { SectionHeading, Kicker } from '../components/ui'
 import { SearchIcon } from '../components/Icons'
 
@@ -26,9 +28,10 @@ export default function Podcast() {
   return (
     <>
       {/* ── Listen everywhere ──────────────────────────────────────────── */}
-      <section className="bg-ink text-cream">
-        <div className="container-prose grid grid-cols-1 items-center gap-12 py-16 md:py-20 lg:grid-cols-[1fr_0.85fr]">
-          <div>
+      <section className="relative overflow-hidden bg-ink text-cream">
+        <FloatingBoxes tone="dark" />
+        <div className="container-prose relative z-10 grid grid-cols-1 items-center gap-12 py-16 md:py-20 lg:grid-cols-[1fr_0.85fr]">
+          <div className="animate-fade-up">
             <Kicker color="frosting">Podcast hören</Kicker>
             <h1 className="mt-6 font-display text-4xl font-bold leading-tight text-cream sm:text-5xl">
               Überall, wo du Podcasts hörst
@@ -46,7 +49,7 @@ export default function Podcast() {
             </div>
           </div>
 
-          <div className="rounded-2xl bg-cream p-6 sm:p-7">
+          <div className="animate-fade-up rounded-2xl bg-cream p-6 shadow-xl shadow-black/20 sm:p-7" style={{ animationDelay: '0.15s' }}>
             <p className="mb-4 font-display text-lg font-bold text-ink">Direkt anhören</p>
             <ListenPlatforms />
           </div>
@@ -93,8 +96,10 @@ export default function Podcast() {
           {filtered.length} {filtered.length === 1 ? 'Folge' : 'Folgen'}
         </p>
         <div className="mt-4 grid gap-4">
-          {filtered.map((ep) => (
-            <EpisodeCard key={ep.slug} episode={ep} />
+          {filtered.map((ep, i) => (
+            <Reveal key={ep.slug} delay={Math.min(i, 6) * 60}>
+              <EpisodeCard episode={ep} />
+            </Reveal>
           ))}
           {filtered.length === 0 && (
             <div className="rounded-xl border border-dashed border-ink/25 bg-white p-12 text-center">

@@ -3,6 +3,8 @@ import { fetchPosts } from '../lib/ghost'
 import type { BlogPost } from '../data/posts'
 import { BLOG_TAGS } from '../data/posts'
 import PostCard from '../components/PostCard'
+import Reveal from '../components/Reveal'
+import FloatingBoxes from '../components/FloatingBoxes'
 import { Kicker } from '../components/ui'
 import { SearchIcon, GridIcon, ListIcon, ChevronLeft, ChevronRight } from '../components/Icons'
 
@@ -54,8 +56,9 @@ export default function Blog() {
 
   return (
     <>
-      <section className="border-b border-ink/10">
-        <div className="container-prose py-16 md:py-20">
+      <section className="relative overflow-hidden border-b border-ink/10">
+        <FloatingBoxes />
+        <div className="container-prose relative z-10 animate-fade-up py-16 md:py-20">
           <Kicker color="grape">Blog</Kicker>
           <h1 className="mt-6 font-display text-4xl font-bold leading-tight text-ink sm:text-5xl">
             Lesestoff rund ums a*Spektrum
@@ -129,14 +132,18 @@ export default function Blog() {
 
               {view === 'grid' ? (
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {paged.map((post) => (
-                    <PostCard key={post.slug} post={post} view="grid" />
+                  {paged.map((post, i) => (
+                    <Reveal key={post.slug} delay={(i % 3) * 80} className="h-full">
+                      <PostCard post={post} view="grid" />
+                    </Reveal>
                   ))}
                 </div>
               ) : (
                 <div className="space-y-5">
-                  {paged.map((post) => (
-                    <PostCard key={post.slug} post={post} view="list" />
+                  {paged.map((post, i) => (
+                    <Reveal key={post.slug} delay={(i % 4) * 70}>
+                      <PostCard post={post} view="list" />
+                    </Reveal>
                   ))}
                 </div>
               )}

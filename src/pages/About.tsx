@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import TeamGrid from '../components/TeamGrid'
 import FaqAccordion from '../components/FaqAccordion'
+import Reveal from '../components/Reveal'
+import FloatingBoxes from '../components/FloatingBoxes'
 import { SectionHeading, Kicker } from '../components/ui'
 import { ArrowRight } from '../components/Icons'
 
@@ -29,8 +31,9 @@ export default function About() {
   return (
     <>
       {/* Hero */}
-      <section className="border-b border-ink/10">
-        <div className="container-prose py-16 text-center md:py-20">
+      <section className="relative overflow-hidden border-b border-ink/10">
+        <FloatingBoxes />
+        <div className="container-prose relative z-10 animate-fade-up py-16 text-center md:py-20">
           <div className="flex justify-center">
             <Kicker color="grape">Über uns</Kicker>
           </div>
@@ -65,7 +68,7 @@ export default function About() {
       </section>
 
       {/* Wer wir sind */}
-      <section className="border-y border-ink/10 bg-cream-deep">
+      <section className="bg-cream-deep">
         <div className="container-prose py-16">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.5fr] md:items-start">
             <SectionHeading eyebrow="Wer wir sind" title="Viele Hände, viele Perspektiven" color="grape" />
@@ -90,19 +93,22 @@ export default function About() {
       <section className="container-prose py-16">
         <SectionHeading eyebrow="Mission" title="Wofür wir stehen" color="grape" center />
         <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-3">
-          {MISSION.map((m) => (
-            <div key={m.t} className="rounded-xl border border-ink/10 bg-white p-7">
-              <span className={`font-display text-sm font-bold ${m.c}`}>{m.n}</span>
-              <h3 className="mt-2 font-display text-2xl font-bold text-ink">{m.t}</h3>
-              <p className="mt-3 leading-relaxed text-ink/70">{m.d}</p>
-            </div>
+          {MISSION.map((m, i) => (
+            <Reveal key={m.t} delay={i * 100} className="h-full">
+              <div className="lift h-full rounded-xl border border-ink/10 bg-white p-7">
+                <span className={`font-display text-sm font-bold ${m.c}`}>{m.n}</span>
+                <h3 className="mt-2 font-display text-2xl font-bold text-ink">{m.t}</h3>
+                <p className="mt-3 leading-relaxed text-ink/70">{m.d}</p>
+              </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
       {/* Team */}
-      <section className="border-t border-ink/10 bg-cream-deep">
-        <div className="container-prose py-16">
+      <section className="relative overflow-hidden bg-cream-deep">
+        <FloatingBoxes />
+        <div className="container-prose relative z-10 py-16">
           <SectionHeading
             eyebrow="Das Team"
             title="Wer ACE AROund the Cake macht"

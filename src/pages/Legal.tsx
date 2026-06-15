@@ -5,7 +5,7 @@ import { EMAIL_PARTS } from '../data/site'
 export default function Legal({ kind }: { kind: 'impressum' | 'datenschutz' }) {
   return (
     <div className="container-prose py-16">
-      <div className="prose-content max-w-3xl">
+      <div className="prose-content max-w-3xl animate-fade-up">
         {kind === 'impressum' ? <Impressum /> : <Datenschutz />}
       </div>
     </div>

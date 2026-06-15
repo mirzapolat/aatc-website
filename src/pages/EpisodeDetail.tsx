@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { getEpisodeBySlug, EPISODES } from '../data/episodes'
 import { PLATFORMS } from '../data/platforms'
+import FloatingBoxes from '../components/FloatingBoxes'
 import { Pill } from '../components/ui'
 import { ArrowRight, PlayIcon } from '../components/Icons'
 
@@ -30,8 +31,9 @@ export default function EpisodeDetail() {
   return (
     <article>
       {/* Header */}
-      <header className="border-b border-ink/10 bg-cream-deep">
-        <div className="container-prose py-12 md:py-16">
+      <header className="relative overflow-hidden border-b border-ink/10 bg-cream-deep">
+        <FloatingBoxes />
+        <div className="container-prose relative z-10 animate-fade-up py-12 md:py-16">
           <Link to="/podcast" className="text-sm font-bold text-grape hover:underline">
             ← Alle Folgen
           </Link>
@@ -152,7 +154,7 @@ export default function EpisodeDetail() {
         {prev ? (
           <Link
             to={`/podcast/${prev.slug}`}
-            className="group rounded-xl border border-ink/10 bg-white p-5 transition-colors hover:border-ink/25"
+            className="group rounded-xl border border-ink/10 bg-white p-5 transition-all duration-200 ease-out hover:-translate-y-1 hover:border-ink/25 hover:shadow-lg hover:shadow-ink/5"
           >
             <span className="text-xs font-bold uppercase tracking-wider text-ink/40">Vorherige</span>
             <p className="font-display font-bold text-ink group-hover:text-grape">{prev.title}</p>
@@ -163,7 +165,7 @@ export default function EpisodeDetail() {
         {next && (
           <Link
             to={`/podcast/${next.slug}`}
-            className="group rounded-xl border border-ink/10 bg-white p-5 text-right transition-colors hover:border-ink/25"
+            className="group rounded-xl border border-ink/10 bg-white p-5 text-right transition-all duration-200 ease-out hover:-translate-y-1 hover:border-ink/25 hover:shadow-lg hover:shadow-ink/5"
           >
             <span className="flex items-center justify-end gap-1 text-xs font-bold uppercase tracking-wider text-ink/40">
               Nächste <ArrowRight className="h-3.5 w-3.5" />

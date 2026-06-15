@@ -108,8 +108,94 @@
   }
 }
 
+@layer utilities {
+  /* ── Scroll reveal ────────────────────────────────────────────────
+     Paired with the <Reveal> component: starts hidden + nudged down,
+     settles into place once it enters the viewport. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* On-load entrance for hero content. */
+  .animate-fade-up {
+    animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* Continuous drift for the decorative floating boxes. */
+  .animate-float {
+    animation: float 7s ease-in-out infinite;
+  }
+  .animate-float-slow {
+    animation: float 11s ease-in-out infinite;
+  }
+  .animate-float-rev {
+    animation: float-rev 9s ease-in-out infinite;
+  }
+
+  /* Gentle lift on interactive surfaces. */
+  .lift {
+    @apply transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-ink/5;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(6deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(9deg);
+  }
+}
+
+@keyframes float-rev {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(-10deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  /* Honour the user's preference: no drift, no slide, just show content. */
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .animate-fade-up,
+  .animate-float,
+  .animate-float-slow,
+  .animate-float-rev {
+    animation: none !important;
+  }
+  .lift:hover {
+    transform: none !important;
   }
 }

@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import DOMPurify from 'dompurify'
 import { fetchPostBySlug } from '../lib/ghost'
 import type { BlogPost } from '../data/posts'
+import FloatingBoxes from '../components/FloatingBoxes'
 import { Pill } from '../components/ui'
 
 function formatDate(iso: string) {
@@ -40,8 +41,9 @@ export default function BlogPostPage() {
 
   return (
     <article>
-      <div className={`bg-gradient-to-br ${post.cover}`}>
-        <div className="container-prose py-16 text-white md:py-20">
+      <div className={`relative overflow-hidden bg-gradient-to-br ${post.cover}`}>
+        <FloatingBoxes tone="dark" />
+        <div className="container-prose relative z-10 animate-fade-up py-16 text-white md:py-20">
           <Link to="/blog" className="text-sm font-bold text-white/80 hover:text-white">
             ← Zum Blog
           </Link>

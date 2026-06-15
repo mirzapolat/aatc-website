@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { EPISODES } from '../data/episodes'
 import EpisodeCard from '../components/EpisodeCard'
 import TeamGrid from '../components/TeamGrid'
+import Reveal from '../components/Reveal'
+import FloatingBoxes from '../components/FloatingBoxes'
 import { SectionHeading, Kicker } from '../components/ui'
 import { PlayIcon, ArrowRight } from '../components/Icons'
 
@@ -11,9 +13,10 @@ export default function Home() {
   return (
     <>
       {/* ── Hero ───────────────────────────────────────────────────────── */}
-      <section className="border-b border-ink/10">
-        <div className="container-prose grid grid-cols-1 items-center gap-12 py-16 md:grid-cols-[1.05fr_0.95fr] md:py-24">
-          <div>
+      <section className="relative overflow-hidden">
+        <FloatingBoxes />
+        <div className="container-prose relative z-10 grid grid-cols-1 items-center gap-12 py-16 md:grid-cols-[1.05fr_0.95fr] md:py-24">
+          <div className="animate-fade-up">
             <Kicker color="grape">Der a*spec Podcast</Kicker>
             <h1 className="mt-6 font-display text-4xl font-bold leading-[1.05] text-ink sm:text-5xl lg:text-6xl">
               ACE AROund <span className="text-grape">the Cake</span>
@@ -34,8 +37,8 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="mx-auto w-full max-w-sm">
-            <div className="rounded-2xl border border-ink/10 bg-cream-deep p-8">
+          <div className="mx-auto w-full max-w-sm animate-fade-up" style={{ animationDelay: '0.15s' }}>
+            <div className="lift rounded-2xl border border-ink/10 bg-cream-deep p-8">
               <img src="/logo.png" alt="ACE AROund the Cake Logo" className="mx-auto w-full" />
             </div>
           </div>
@@ -43,18 +46,19 @@ export default function Home() {
       </section>
 
       {/* ── Mission strip ──────────────────────────────────────────────── */}
-      <section className="bg-ink text-cream">
-        <div className="container-prose grid grid-cols-1 gap-10 py-14 sm:grid-cols-3">
+      <section className="relative overflow-hidden bg-ink text-cream">
+        <FloatingBoxes tone="dark" />
+        <div className="container-prose relative z-10 grid grid-cols-1 gap-10 py-14 sm:grid-cols-3">
           {[
             { n: '01', t: 'Sichtbar machen', d: 'Die ganze Vielfalt des a*Spektrums zeigen.', c: 'text-frosting' },
             { n: '02', t: 'Wissen teilen', d: 'Zugänglich, ohne Vorwissen, mit Tiefe.', c: 'text-leaf-soft' },
             { n: '03', t: 'Vernetzen', d: 'Eine Community zusammenbringen.', c: 'text-grape-soft' },
-          ].map((item) => (
-            <div key={item.t}>
+          ].map((item, i) => (
+            <Reveal key={item.t} delay={i * 120}>
               <span className={`font-display text-sm font-bold ${item.c}`}>{item.n}</span>
               <h3 className="mt-2 font-display text-2xl font-bold text-cream">{item.t}</h3>
               <p className="mt-2 text-cream/70">{item.d}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -73,8 +77,10 @@ export default function Home() {
           </Link>
         </div>
         <div className="mt-10 grid gap-4">
-          {latest.map((ep) => (
-            <EpisodeCard key={ep.slug} episode={ep} />
+          {latest.map((ep, i) => (
+            <Reveal key={ep.slug} delay={i * 70}>
+              <EpisodeCard episode={ep} />
+            </Reveal>
           ))}
         </div>
         <div className="mt-8 sm:hidden">
@@ -86,8 +92,9 @@ export default function Home() {
       </section>
 
       {/* ── Team ───────────────────────────────────────────────────────── */}
-      <section className="border-t border-ink/10 bg-cream-deep">
-        <div className="container-prose py-20">
+      <section className="relative overflow-hidden bg-cream-deep">
+        <FloatingBoxes />
+        <div className="container-prose relative z-10 py-20">
           <SectionHeading
             eyebrow="Unser Team"
             title="Die Menschen hinter dem Podcast"

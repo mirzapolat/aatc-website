@@ -12,12 +12,12 @@ export default function PostCard({ post, view = 'grid' }: { post: BlogPost; view
   return (
     <Link
       to={`/blog/${post.slug}`}
-      className={`group overflow-hidden rounded-xl border border-ink/10 bg-white transition-all duration-150 hover:border-ink/25 hover:shadow-sm ${
+      className={`group h-full overflow-hidden rounded-xl border border-ink/10 bg-white transition-all duration-200 ease-out hover:-translate-y-1 hover:border-ink/25 hover:shadow-lg hover:shadow-ink/5 ${
         list ? 'flex flex-col sm:flex-row' : 'flex flex-col'
       }`}
     >
       <div
-        className={`relative bg-gradient-to-br ${post.cover} ${
+        className={`relative bg-gradient-to-br ${post.cover} transition-transform duration-300 ease-out group-hover:scale-105 ${
           list ? 'h-40 shrink-0 sm:h-auto sm:w-56' : 'aspect-[16/9]'
         }`}
       >

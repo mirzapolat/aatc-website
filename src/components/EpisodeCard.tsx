@@ -15,9 +15,9 @@ export default function EpisodeCard({ episode }: { episode: Episode }) {
   return (
     <Link
       to={`/podcast/${episode.slug}`}
-      className="group flex flex-col gap-5 rounded-xl border border-ink/10 bg-white p-5 transition-all duration-150 hover:border-ink/25 hover:shadow-sm sm:flex-row sm:items-center sm:p-6"
+      className="group flex flex-col gap-5 rounded-xl border border-ink/10 bg-white p-5 transition-all duration-200 ease-out hover:-translate-y-1 hover:border-ink/25 hover:shadow-lg hover:shadow-ink/5 sm:flex-row sm:items-center sm:p-6"
     >
-      <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-lg bg-grape-tint text-grape">
+      <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-lg bg-grape-tint text-grape transition-transform duration-200 group-hover:scale-105 group-hover:rotate-3">
         <span className="text-[0.6rem] font-bold uppercase tracking-wider opacity-70">Folge</span>
         <span className="font-display text-2xl font-bold leading-none">{episode.number}</span>
       </div>

@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { getEmail, SOCIAL } from '../data/site'
+import Reveal from '../components/Reveal'
+import FloatingBoxes from '../components/FloatingBoxes'
 import { Kicker } from '../components/ui'
 import { MailIcon, InstagramIcon, DiscordIcon, ArrowRight } from '../components/Icons'
 
@@ -9,9 +11,10 @@ export default function Contact() {
   const [revealed, setRevealed] = useState(false)
 
   return (
-    <section>
-      <div className="container-prose py-16 md:py-20">
-        <div className="text-center">
+    <section className="relative overflow-hidden">
+      <FloatingBoxes />
+      <div className="container-prose relative z-10 py-16 md:py-20">
+        <div className="animate-fade-up text-center">
           <div className="flex justify-center">
             <Kicker color="grape">Kontakt</Kicker>
           </div>
@@ -27,7 +30,8 @@ export default function Contact() {
 
         <div className="mx-auto mt-12 grid max-w-4xl grid-cols-1 gap-6 sm:grid-cols-2">
           {/* E-Mail */}
-          <div className="rounded-xl border border-ink/10 bg-white p-8">
+          <Reveal className="h-full">
+          <div className="lift h-full rounded-xl border border-ink/10 bg-white p-8">
             <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-grape-tint text-grape">
               <MailIcon className="h-6 w-6" />
             </span>
@@ -47,9 +51,11 @@ export default function Contact() {
               </button>
             )}
           </div>
+          </Reveal>
 
           {/* Social */}
-          <div className="rounded-xl border border-ink/10 bg-white p-8">
+          <Reveal delay={120} className="h-full">
+          <div className="lift h-full rounded-xl border border-ink/10 bg-white p-8">
             <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-frosting-tint text-frosting">
               <InstagramIcon className="h-6 w-6" />
             </span>
@@ -78,6 +84,7 @@ export default function Contact() {
               </a>
             </div>
           </div>
+          </Reveal>
         </div>
       </div>
     </section>

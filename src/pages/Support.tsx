@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import { PAYPAL_URL } from '../data/site'
+import Reveal from '../components/Reveal'
+import FloatingBoxes from '../components/FloatingBoxes'
 import { SectionHeading, Kicker } from '../components/ui'
 import { HeartIcon, ArrowRight } from '../components/Icons'
 
@@ -23,8 +25,9 @@ const BIETEN = [
 export default function Support() {
   return (
     <>
-      <section className="border-b border-ink/10">
-        <div className="container-prose py-16 text-center md:py-20">
+      <section className="relative overflow-hidden border-b border-ink/10">
+        <FloatingBoxes />
+        <div className="container-prose relative z-10 animate-fade-up py-16 text-center md:py-20">
           <div className="flex justify-center">
             <Kicker color="frosting">Unterstützen</Kicker>
           </div>
@@ -40,7 +43,8 @@ export default function Support() {
 
       <section className="container-prose grid grid-cols-1 gap-6 py-16 lg:grid-cols-2">
         {/* Spenden */}
-        <div className="flex flex-col rounded-xl border border-ink/10 bg-white p-8">
+        <Reveal className="h-full">
+        <div className="lift flex h-full flex-col rounded-xl border border-ink/10 bg-white p-8">
           <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-grape-tint text-grape">
             <HeartIcon className="h-6 w-6" />
           </span>
@@ -55,9 +59,11 @@ export default function Support() {
             Per PayPal spenden
           </a>
         </div>
+        </Reveal>
 
         {/* Mitmachen */}
-        <div className="flex flex-col rounded-xl border border-ink/10 bg-white p-8">
+        <Reveal delay={120} className="h-full">
+        <div className="lift flex h-full flex-col rounded-xl border border-ink/10 bg-white p-8">
           <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-leaf-tint font-display text-xl font-bold text-leaf">
             +
           </span>
@@ -82,11 +88,13 @@ export default function Support() {
             <ArrowRight className="h-5 w-5" />
           </Link>
         </div>
+        </Reveal>
       </section>
 
       {/* Was wir bieten */}
-      <section className="border-t border-ink/10 bg-cream-deep">
-        <div className="container-prose py-16">
+      <section className="relative overflow-hidden bg-cream-deep">
+        <FloatingBoxes />
+        <div className="container-prose relative z-10 py-16">
           <SectionHeading
             eyebrow="Was wir bieten"
             title="Werde Teil der Community"
@@ -94,14 +102,13 @@ export default function Support() {
             center
           />
           <div className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-2">
-            {BIETEN.map((item) => (
-              <div
-                key={item}
-                className="flex items-center gap-4 rounded-xl border border-ink/10 bg-white p-5"
-              >
-                <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-frosting" />
-                <span className="font-semibold text-ink">{item}</span>
-              </div>
+            {BIETEN.map((item, i) => (
+              <Reveal key={item} delay={(i % 2) * 90}>
+                <div className="lift flex items-center gap-4 rounded-xl border border-ink/10 bg-white p-5">
+                  <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-frosting" />
+                  <span className="font-semibold text-ink">{item}</span>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
